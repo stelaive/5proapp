@@ -1,5 +1,14 @@
 // file: src/lib/priceData.ts
-import type { PriceItem } from '@/components/common/PriceTable'
+// 가격 데이터 타입 정의 (구 common/PriceTable.tsx에서 이동 — 그 컴포넌트는 미사용이라 삭제)
+export interface PriceItem {
+  equipment: string
+  shortTime?: number | string // 30분 단시간 요금 (해당 장비만)
+  oneHour?: number | string // 1시간 요금 (해당 장비만)
+  halfDay: number | string
+  fullDay: number | string
+  additional: number | string
+  monthly: number | string
+}
 
 // 기본 가격 데이터 (전국 공통)
 export const defaultPriceData: PriceItem[] = [

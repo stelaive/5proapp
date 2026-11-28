@@ -26,13 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/reward`,
-      lastModified: '2025-07-30', // 리워드 시스템 업데이트
+      lastModified: '2026-09-07', // 실제 마지막 수정일(git log src/app/reward)
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/marketplace`,
-      lastModified: '2025-07-22', // 마켓플레이스 업데이트
+      lastModified: '2026-09-07', // 실제 마지막 수정일(git log src/app/marketplace). 목록 제거·priority는 ADR-009 결정 후
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -44,13 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/support`,
-      lastModified: '2025-06-15', // 고객지원 FAQ 업데이트
+      lastModified: '2026-11-28', // 전 문항 서버 렌더로 수정(Phase 0). 배포일이 다르면 배포일로 고칠 것
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/whyhere`,
-      lastModified: '2025-06-10', // 소개 페이지 업데이트
+      lastModified: '2026-09-07', // 실제 마지막 수정일(git log src/app/whyhere)
       changeFrequency: 'monthly',
       priority: 0.7,
     },
