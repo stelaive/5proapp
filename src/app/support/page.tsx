@@ -1,8 +1,7 @@
-'use client';
-
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Icon } from '@/components/ui/icon';
+// 서버 컴포넌트: 모든 카테고리·문항·답변이 서버 HTML에 들어간다.
+// (이전에는 'use client' + 활성 카테고리만 렌더 + 답변은 클릭 시 생성 →
+//  HTML에 질문 4개·답변 0개만 있고 FAQPage 스키마와 불일치. E-11)
+// 카테고리는 렌더 필터가 아니라 앵커 이동, 답변은 <details>로 접어 둔다.
 
 interface FAQItem {
   category: string;
@@ -12,24 +11,6 @@ interface FAQItem {
     tag: string;
   }[];
 }
-
-const headerMenus = [
-  { label: '앱 이용', key: 'app_usage', isActive: true },
-  { label: '5%페이백', key: 'payback', isActive: false },
-  { label: '친구초대', key: 'reward', isActive: false },
-  { label: '일거리장터', key: 'marketplace', isActive: false },
-  { label: '앱기능', key: 'features', isActive: false },
-  { label: '고객센터', key: 'support', isActive: false },
-];
-
-const categoryMapping = {
-  app_usage: '⚙️ 앱 기본 정보 및 이용 단가',
-  payback: '💰 5% 페이백 시스템',
-  reward: '🤝 친구 초대',
-  marketplace: '🛠️ 일거리 장터',
-  features: '✨ 앱 주요 기능 활용법',
-  support: '📞 고객센터 이용',
-};
 
 const faqData: FAQItem[] = [
   {
@@ -165,32 +146,7 @@ const faqData: FAQItem[] = [
 ];
 
 export default function SupportPage() {
-  const [openQuestions, setOpenQuestions] = useState<{[key: string]: boolean}>({});
-  const [activeCategory, setActiveCategory] = useState('app_usage');
-  const [showCategoryModal, setShowCategoryModal] = useState(false);
-
-  const toggleQuestion = (categoryIndex: number, questionIndex: number) => {
-    const key = `${categoryIndex}-${questionIndex}`;
-    setOpenQuestions(prev => ({
-      ...prev,
-      [key]: !prev[key]
-    }));
-  };
-
-  const handleCategoryClick = (key: string) => {
-    setActiveCategory(key);
-    setShowCategoryModal(false);
-  };
-
-  const openCategoryModal = () => {
-    setShowCategoryModal(true);
-  };
-
-  const filteredFaqData = faqData.filter(
-    section => section.category === categoryMapping[activeCategory as keyof typeof categoryMapping]
-  );
-
-  // AEO: 전체 FAQ를 FAQPage 구조화 데이터로 (검색 답변박스·리치결과)
+  // AEO: 전체 FAQ를 FAQPage 구조화 데이터로 — 화면에도 전 문항이 있으므로 일치한다
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -210,131 +166,57 @@ export default function SupportPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <div className="pt-16">
-        <div className="bg-white shadow-sm mb-6">
+        <header className="bg-white shadow-sm mb-6">
           <div className="max-w-7xl mx-auto px-4">
-            <h1 className="text-3xl font-bold py-8 text-black">자주 하는 질문</h1>
-            
-            {/* 모바일 카테고리 버튼 */}
-            <div className="md:hidden mb-6">
-              <button
-                onClick={openCategoryModal}
-                className="block w-full py-3 px-4 border border-gray-300 bg-white rounded-lg shadow-sm text-left text-black flex justify-between items-center"
-              >
-                <span>{headerMenus.find(menu => menu.key === activeCategory)?.label}</span>
-                <span className="text-gray-400">▼</span>
-              </button>
-            </div>
-            
-            {/* 데스크톱 메뉴 */}
-            <div className="hidden md:flex space-x-4 overflow-x-auto pb-6 scrollbar-hide">
-              {headerMenus.map((menu) => (
-                <button
-                  key={menu.key}
-                  onClick={() => handleCategoryClick(menu.key)}
-                  className={`whitespace-nowrap px-4 py-2 rounded-full transition-colors ${
-                    activeCategory === menu.key
-                      ? 'bg-black text-white'
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                  }`}
+            <h1 className="text-3xl font-bold py-8 text-black">앱 고객센터 · 자주 하는 질문</h1>
+
+            {/* 카테고리 = 앵커 링크 (필터 아님) */}
+            <nav aria-label="질문 분류" className="flex gap-2 overflow-x-auto pb-6 scrollbar-hide">
+              {faqData.map((section, i) => (
+                <a
+                  key={section.category}
+                  href={`#faq-${i}`}
+                  className="whitespace-nowrap px-4 py-2 rounded-full bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
                 >
-                  {menu.label}
-                </button>
+                  {section.category}
+                </a>
               ))}
-            </div>
+            </nav>
           </div>
-        </div>
+        </header>
 
         <div className="max-w-4xl mx-auto px-4 pb-8">
-          {filteredFaqData.map((section, sectionIndex) => (
-            <div key={sectionIndex} className="mb-12">
+          {faqData.map((section, i) => (
+            <section key={section.category} id={`faq-${i}`} className="mb-12 scroll-mt-24">
+              <h2 className="text-lg font-bold mb-4 text-black">{section.category}</h2>
               <div className="space-y-4">
-                {section.questions.map((item, questionIndex) => {
-                  const isOpen = openQuestions[`${sectionIndex}-${questionIndex}`];
-                  return (
-                    <div
-                      key={questionIndex}
-                      className="bg-white rounded-lg shadow-sm overflow-hidden"
-                    >
-                      <button
-                        onClick={() => toggleQuestion(sectionIndex, questionIndex)}
-                        className="w-full p-6 text-left hover:bg-gray-50 transition-colors text-black"
+                {section.questions.map((item, j) => (
+                  <details
+                    key={`${i}-${j}`}
+                    className="group bg-white rounded-lg shadow-sm overflow-hidden"
+                  >
+                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-6 flex justify-between items-start gap-4 hover:bg-gray-50 transition-colors text-black">
+                      <span className="text-lg font-medium text-black">
+                        {item.Q}
+                        <span className="ml-2 text-blue-500 text-sm">{item.tag}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-gray-400 transition-transform group-open:rotate-180"
                       >
-                        <div className="flex justify-between items-start">
-                          <div className="pr-8">
-                            <p className="text-lg font-medium text-black">
-                              {item.Q}
-                              <span className="ml-2 text-blue-500 text-sm">{item.tag}</span>
-                            </p>
-                          </div>
-                          <span className={`text-gray-400 transform transition-transform ${isOpen ? 'rotate-180' : ''}`}>
-                            ▼
-                          </span>
-                        </div>
-                      </button>
-                      {isOpen && (
-                        <div className="px-6 pb-6 text-gray-800 border-t">
-                          <p className="pt-4">{item.A}</p>
-                        </div>
-                      )}
+                        ▼
+                      </span>
+                    </summary>
+                    <div className="px-6 pb-6 text-gray-800 border-t">
+                      <p className="pt-4">{item.A}</p>
                     </div>
-                  );
-                })}
+                  </details>
+                ))}
               </div>
-            </div>
+            </section>
           ))}
         </div>
       </div>
-
-      {/* 모바일 카테고리 모달 */}
-      <AnimatePresence>
-        {showCategoryModal && (
-          <>
-            {/* 배경 오버레이 */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setShowCategoryModal(false)}
-              className="fixed inset-0 bg-black/50 z-50 md:hidden"
-            />
-            
-            {/* 모달 컨텐츠 */}
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 500 }}
-              className="fixed bottom-0 left-0 right-0 bg-white rounded-t-xl z-50 md:hidden max-h-[80vh] overflow-y-auto"
-            >
-              <div className="p-6">
-                <div className="w-12 h-1 bg-gray-300 rounded-full mx-auto mb-6"></div>
-                <h3 className="text-lg font-bold text-black mb-4 text-center">분류</h3>
-                
-                <div className="space-y-2">
-                  {headerMenus.map((menu) => (
-                    <button
-                      key={menu.key}
-                      onClick={() => handleCategoryClick(menu.key)}
-                      className={`w-full py-3 px-4 text-left rounded-lg transition-colors ${
-                        activeCategory === menu.key
-                          ? 'bg-blue-500 text-white'
-                          : 'text-black hover:bg-gray-100'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span>{menu.label}</span>
-                        {activeCategory === menu.key && (
-                          <span className="text-white"><Icon name="Check" size={18} /></span>
-                        )}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
