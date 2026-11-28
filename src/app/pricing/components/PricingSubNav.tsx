@@ -2,7 +2,7 @@ import { ArrowUpRight, Download, Phone } from 'lucide-react'
 import styles from '../pricing.module.css'
 
 // 가격표 페이지 전용 하위 바 — 사이트 공용 Navigation 바로 아래에 붙어(sticky) 페이지 안 이동만 담당한다.
-// 사이트 간 이동(홈·지역·친구초대 등)은 공용 Navigation이 맡는다. 여기에 사이트 메뉴를 복제하지 말 것.
+// 사이트 간 이동(홈·지역·고객센터 등)은 공용 Navigation이 맡는다. 여기에 사이트 메뉴를 복제하지 말 것.
 const pageLinks = [
   ['#interactive-calculator', '요금 계산기'],
   ['#equipment-prices', '장비별 가격표'],

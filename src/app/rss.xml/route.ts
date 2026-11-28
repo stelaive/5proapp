@@ -16,18 +16,6 @@ const pages = [
     lastModified: new Date('2024-12-19'),
   },
   {
-    slug: 'reward',
-    title: '친구초대 보너스 - 친구 5명 초대하고 현금 5만원',
-    description: '친구 5명 초대하고 현금 5만원 받으세요! 무한 반복 가능한 친구초대 보너스. 지금 바로 시작하세요!',
-    lastModified: new Date('2024-12-19'),
-  },
-  {
-    slug: 'marketplace',
-    title: '일거리 장터 - 스카이차 사장님들의 일감 정보 공유',
-    description: '스카이차 사장님들의 일감 정보 공유 플랫폼. 일거리 찾기, 일감 나누기, 업체간 상생 협력의 장입니다.',
-    lastModified: new Date('2024-12-19'),
-  },
-  {
     slug: 'whyhere',
     title: '여긴뭐야? 5% 페이백 서비스 소개',
     description: '5프로돌려주는스카이차가 무엇인지 궁금하세요? 5% 페이백 시스템부터 특별 혜택까지 모든 것을 알려드립니다.',

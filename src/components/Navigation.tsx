@@ -109,8 +109,6 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
     { href: '/whyhere', label: '여긴뭐야?', key: 'whyhere' },
     // '전국 스카이차 찾기'는 별도 처리
     { href: '/pricing', label: '스카이차가격표', key: 'pricing' },
-    { href: '/reward', label: '친구초대', key: 'reward' },
-    { href: '/marketplace', label: '일거리장터', key: 'marketplace' },
     { href: '/news', label: '소식', key: 'news' },
     { href: '/support', label: '고객센터', key: 'support' },
   ]

@@ -119,43 +119,6 @@ export default function ServiceSection() {
             </motion.div>
           </div>
         </div>
-
-        {/* 친구 초대 혜택 */}
-        <div className="mx-auto mt-20 max-w-4xl">
-          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            <motion.div className="order-2 md:order-1 relative mx-auto h-[280px] w-full max-w-[320px] md:h-[360px]" {...fadeInUp}>
-              <Image
-                src="/images/friend-invite-event-banner.png"
-                alt="친구 초대 시 현금 5만원 지급 이벤트"
-                fill
-                className="object-contain"
-              />
-            </motion.div>
-            <motion.div className="order-1 md:order-2" {...fadeInUp}>
-              <h3 className="mb-5 font-jalnan text-2xl font-bold leading-snug text-gray-900 md:text-3xl">
-                동료에게 추천만 해도
-                <br />
-                통장에 <span style={{ color: BRAND }}>5만원</span> 착!
-              </h3>
-              <p className="mb-8 text-base leading-relaxed text-gray-600">
-                아는 동료분께 살짝 추천하고, 그 친구{' '}
-                <span className="font-bold" style={{ color: BRAND }}>5명</span>이
-                한 번씩만 이용하면 사장님 통장엔 현금{' '}
-                <span className="font-bold" style={{ color: BRAND }}>5만원</span>이
-                바로 꽂혀요. (무한 반복 가능!)
-              </p>
-              <Link
-                href="/reward"
-                className="inline-flex items-center gap-1.5 rounded-full px-8 py-4 font-bold text-white transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/70"
-                style={{ backgroundColor: BRAND }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = BRAND_HOVER }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = BRAND }}
-              >
-                친구 초대 자세히 보기 <span aria-hidden="true">→</span>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
       </div>
     </section>
   )

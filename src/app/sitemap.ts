@@ -25,18 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/reward`,
-      lastModified: '2026-09-07', // 실제 마지막 수정일(git log src/app/reward)
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/marketplace`,
-      lastModified: '2026-09-07', // 실제 마지막 수정일(git log src/app/marketplace). 목록 제거·priority는 ADR-009 결정 후
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/news`,
       lastModified: LATEST_NEWS_DATE, // 최신 소식 게시일과 자동 동기화
       changeFrequency: 'weekly',

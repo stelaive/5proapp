@@ -12,6 +12,16 @@ const nextConfig = {
     // 꺼져 있어 바로 위 formats(webp/avif) 설정이 무효화된 상태였다.
     // 정적 export가 아니라 서버 라우트를 쓰는 배포이므로 최적화를 켠다.
   },
+  // 운영을 접은 페이지: 외부 링크·북마크·검색 결과로 들어와도 404가 나지 않도록 홈으로 영구 이동(308).
+  // redirects는 페이지 파일보다 먼저 적용되므로 src/app/reward·marketplace 파일이 남아 있어도 보이지 않는다.
+  async redirects() {
+    return [
+      { source: '/reward', destination: '/', permanent: true },
+      { source: '/reward/:path*', destination: '/', permanent: true },
+      { source: '/marketplace', destination: '/', permanent: true },
+      { source: '/marketplace/:path*', destination: '/', permanent: true },
+    ]
+  },
   // Next.js 16에서는 experimental.turbo가 더 이상 지원되지 않습니다
   // Turbopack은 기본적으로 활성화되어 있습니다
 }
