@@ -9,6 +9,7 @@
     "start": "next start",
     "start:open": "next start && start http://localhost:3000",
     "lint": "next lint",
+    "check:dong": "node scripts/check-dong.mjs",
     "로컬실행": "next dev",
     "즉시확인": "next dev --turbo"
   },

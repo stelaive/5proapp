@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { LOCATIONS_DATA, LIVE_CITY_SLUGS } from '@/lib/regionData'
 import { SEO_UPDATED_AT } from '@/lib/seo'
 import { LATEST_NEWS_DATE } from '@/lib/newsData'
+import { allReadyDongs } from '@/lib/dongData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 정규 도메인: www.5prosky.com으로 일원화 (canonical·robots와 일치)
@@ -88,5 +89,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 
-  return [...staticPages, ...regionHubPages, ...locationPages]
+  // 4) 동 상세 페이지 (/locations/{city}/{dong}) — status: ready 인 동만 (초안 제외)
+  const dongPages: MetadataRoute.Sitemap = allReadyDongs()
+    .filter(({ citySlug }) => liveSet.has(citySlug))
+    .map(({ citySlug, dong }) => ({
+      url: `${baseUrl}/locations/${citySlug}/${dong.slug}`,
+      lastModified: dong.updatedAt,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }))
+
+  return [...staticPages, ...regionHubPages, ...locationPages, ...dongPages]
 } 

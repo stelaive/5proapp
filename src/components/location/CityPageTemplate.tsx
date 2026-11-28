@@ -5,12 +5,13 @@ import Link from 'next/link'
 import AnswerSummary from '@/components/seo/AnswerSummary'
 import WorkGuide from '@/components/seo/WorkGuide'
 import { LOCATIONS_DATA } from '@/lib/regionData'
-import { PRICE_NOTICE } from '@/lib/seo'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import type { RegionData } from '@/lib/regionData'
 import PriceCalculator from '@/components/common/PriceCalculator'
 import LocationJsonLd from '@/components/seo/LocationJsonLd'
+import { buildCityFaq } from '@/lib/cityFaq'
+import { getReadyDongs } from '@/lib/dongData'
 
 const HERO_BADGES = ['현장 조건별 장비 상담', '시간별 요금 안내', '배차 일정 확인']
 
@@ -26,37 +27,10 @@ const fadeInUp = {
   viewport: { once: true, margin: '-80px' },
 }
 
-// 도시별 커스텀 FAQ가 없으면 표준 FAQ 자동 생성 (도시명·요금·동네 반영 → 중복 방지)
-function buildCityFaq(data: RegionData): { q: string; a: string }[] {
-  const first = data.pricing.items[0]
-  const areas = data.subAreas.slice(0, 5).join('·')
-  return [
-    {
-      q: `${data.nameKo}에서도 스카이차를 부를 수 있나요?`,
-      a: `${areas} 등 ${data.nameKo} 현장의 주소와 작업 내용을 알려주세요. 장비 일정과 진입 조건을 확인한 뒤 배차 가능 여부를 안내합니다.`,
-    },
-    {
-      q: `${data.nameKo} 스카이차 비용은 얼마인가요?`,
-      a: `${first.tonnage}은 ${first.thirtyMin ? `30분 ${won(first.thirtyMin)}, ` : ''}1시간 ${won(first.oneHour)}, 반나절 ${won(first.halfDay)}, 하루 ${won(first.fullDay)} 기준입니다. ${PRICE_NOTICE}`,
-    },
-    {
-      q: '5% 페이백은 어떻게 받나요?',
-      a: '작업이 완료되면 이용료의 5%가 앱에 포인트로 적립됩니다. 앱에서 출금 신청하시면 등록하신 계좌로 현금으로 보내드려요.',
-    },
-    {
-      q: '예약 취소나 변경은 어떻게 하나요?',
-      a: `예약 취소·변경은 전화로만 가능합니다. 대표번호 ${data.phone}으로 연락 주시면 바로 처리해 드려요.`,
-    },
-    {
-      q: '꼭 앱을 써야 하나요?',
-      a: '아니요. 전화 예약도 앱과 동일하게 5% 페이백을 받으실 수 있습니다.',
-    },
-  ]
-}
-
 export default function CityPageTemplate({ data }: { data: RegionData }) {
   const parent = LOCATIONS_DATA.find((location) => (location.groups?.flatMap((group) => group.cities) || location.cities || []).some((city) => city.slug === data.slug))
   const telHref = `tel:${data.phone.replace(/-/g, '')}`
+  const readyDongs = getReadyDongs(data.slug)
   const standardFaq = data.faq && data.faq.length > 0 ? data.faq : buildCityFaq(data)
   // 구별 특화 FAQ가 있으면 표준 FAQ 앞에 병합 (FAQPage 스키마·화면 모두 반영)
   const faq = data.localFaq && data.localFaq.length > 0 ? [...data.localFaq, ...standardFaq] : standardFaq
@@ -242,14 +216,20 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
 
           {/* 동네 칩 */}
           <div className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
-            {data.subAreas.map((area) => (
-              <span
-                key={area}
-                className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-[#F97316] hover:text-[#F97316]"
-              >
-                {area}
-              </span>
-            ))}
+            {data.subAreas.map((area) => {
+              // 동 상세 페이지(status: ready)가 있는 동만 링크로 — 없는 동은 기존처럼 텍스트 칩
+              const dong = readyDongs.find((d) => d.name === area)
+              const chipClass = "rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-[#F97316] hover:text-[#F97316]"
+              return dong ? (
+                <Link key={area} href={`/locations/${data.slug}/${dong.slug}`} className={`${chipClass} border-orange-200 text-orange-700`}>
+                  {area} 안내 →
+                </Link>
+              ) : (
+                <span key={area} className={chipClass}>
+                  {area}
+                </span>
+              )
+            })}
           </div>
           <p className="mt-6 text-center text-sm text-gray-500">
             * {data.nameKo} 현장 위치와 장비 일정에 따라 배차 가능 시간은 달라집니다.
