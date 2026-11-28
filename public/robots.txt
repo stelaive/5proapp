@@ -1,6 +1,3 @@
-# 다음 웹마스터도구 인증
-DaumWebMasterTool:eede9f91b4192228798b9b62714e601d161895bda451fae7ecd9b20ff91d7a4c:RZel8WlFO02Iq5vV3kXCwg==
-
 # 모든 검색엔진 로봇 허용
 User-agent: *
 Allow: /
