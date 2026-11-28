@@ -20,6 +20,11 @@ const nextConfig = {
       { source: '/reward/:path*', destination: '/', permanent: true },
       { source: '/marketplace', destination: '/', permanent: true },
       { source: '/marketplace/:path*', destination: '/', permanent: true },
+      // 인천 옹진군: 섬 지역 실배차가 어려워 상세 페이지를 내림 → 인천 안내로 영구 이동(308)
+      { source: '/locations/ongjingun', destination: '/locations/incheon', permanent: true },
+      { source: '/locations/ongjingun/:path*', destination: '/locations/incheon', permanent: true },
+      { source: '/locations/ongjin', destination: '/locations/incheon', permanent: true },
+      { source: '/locations/incheon/ongjingun', destination: '/locations/incheon', permanent: true },
     ]
   },
   // Next.js 16에서는 experimental.turbo가 더 이상 지원되지 않습니다

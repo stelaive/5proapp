@@ -1,10 +1,10 @@
-import { ONGJINGUN_DATA } from '@/lib/regionData'
+import { PAJU_DATA } from '@/lib/regionData'
 import { cityMetadata } from '@/lib/seo'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/common/Footer'
 import FloatingDownload from '@/components/FloatingDownload'
 
-export const metadata = cityMetadata(ONGJINGUN_DATA)
+export const metadata = cityMetadata(PAJU_DATA)
 
 export default function CityLayout({ children }: { children: React.ReactNode }) {
   return (

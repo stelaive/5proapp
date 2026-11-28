@@ -35,12 +35,14 @@ export function pageMetadata(title: string, description: string, path: string, k
 
 export function cityMetadata(data: RegionData): Metadata {
   const label = data.slug === 'junggu' ? '서울 중구' : data.nameShort
+  // '인천 서해구'·'경기 광주'처럼 지역명에 공백이 있으면 '스카이차' 앞도 띄운다 ('인천 서해구 스카이차')
+  const kw = `${label}${label.includes(' ') ? ' ' : ''}스카이차`
   const context = data.localIntro?.split('. ')[0] || `${data.subAreas.slice(0, 3).join('·')} 등 ${data.nameKo} 작업 현장을 상담합니다`
   return pageMetadata(
-    `${label}스카이차 대여 | 비용·간판작업 견적`,
+    `${kw} 대여 | 비용·간판작업 견적`,
     `${context}. ${data.nameKo} 스카이차 비용과 1시간·반나절·하루 요금, 간판 교체·외벽 작업에 필요한 장비와 배차 일정을 확인하세요. 상담 ${data.phone}.`,
     `/locations/${data.slug}`,
-    [`${label}스카이차`, `${data.nameKo} 스카이차 비용`, `${data.nameKo} 스카이차 대여`, `${data.nameKo} 간판작업 스카이차`, '고소작업차 임대'],
+    [kw, `${data.nameKo} 스카이차 비용`, `${data.nameKo} 스카이차 대여`, `${data.nameKo} 간판작업 스카이차`, '고소작업차 임대'],
   )
 }
 
