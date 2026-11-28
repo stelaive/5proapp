@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { LOCATIONS_DATA } from '@/lib/regionData'
 import { ChevronDownIcon } from './icons/ChevronDownIcon';
+import { openAppStore } from '@/lib/appLink'
 
 interface NavigationProps {
   currentPage?: string
@@ -104,11 +105,16 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
     }
   }
 
-  const navItems = [
+  // 메뉴 순서: [linksBeforeRegions] → 지역(/locations, 드롭다운) → [linksAfterRegions]
+  // 예전에는 한 배열을 slice(2)로 잘라 지역 메뉴 앞뒤에 나눠 그렸는데,
+  // 항목을 하나 넣거나 빼면 지역 메뉴 위치가 조용히 어긋나는 구조라 명시적으로 나눈다.
+  const linksBeforeRegions = [
     { href: '/', label: '홈', key: 'home' },
-    { href: '/whyhere', label: '여긴뭐야?', key: 'whyhere' },
-    // '전국 스카이차 찾기'는 별도 처리
-    { href: '/pricing', label: '스카이차가격표', key: 'pricing' },
+    { href: '/whyhere', label: '5% 페이백', key: 'whyhere' },
+  ]
+  const regionsLink = { href: '/locations', label: '전국 스카이차 찾기', key: 'locations' }
+  const linksAfterRegions = [
+    { href: '/pricing', label: '가격표', key: 'pricing' },
     { href: '/news', label: '소식', key: 'news' },
     { href: '/support', label: '고객센터', key: 'support' },
   ]
@@ -160,25 +166,28 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
           </Link>
           
           {/* 데스크톱 메뉴 */}
-          <div className="hidden md:flex items-center space-x-6">
-            <Link href="/" className={navLinkClasses('home')}>홈</Link>
-            <Link href="/whyhere" className={navLinkClasses('whyhere')}>여긴뭐야?</Link>
-            
-            {/* 전국 스카이차 찾기 드롭다운 */}
+          <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+            {linksBeforeRegions.map((item) => (
+              <Link key={item.key} href={item.href} className={navLinkClasses(item.key)}>{item.label}</Link>
+            ))}
+
+            {/* 전국 스카이차 찾기: 클릭하면 /locations 허브, 호버·키보드 포커스 시 빠른 이동 드롭다운 */}
             <div 
               className="relative"
               onMouseEnter={handleLocationMenuEnter}
               onMouseLeave={handleLocationMenuLeave}
+              onFocus={handleLocationMenuEnter}
+              onBlur={handleLocationMenuLeave}
             >
-              <button
-                type="button"
-                className={`${navLinkClasses('locations')} flex items-center`}
+              <Link
+                href={regionsLink.href}
+                className={`${navLinkClasses(regionsLink.key)} flex items-center`}
                 aria-haspopup="true"
                 aria-expanded={locationMenuOpen}
               >
-                전국 스카이차 찾기
+                {regionsLink.label}
                 <ChevronDownIcon className={`ml-1 w-4 h-4 transition-transform duration-200 ${locationMenuOpen ? 'rotate-180' : ''}`} />
-              </button>
+              </Link>
               
               <div 
                 className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 bg-white rounded-lg shadow-xl overflow-hidden z-50 transition-opacity duration-300 ${locationMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
@@ -195,19 +204,32 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
                       </Link>
                     </li>
                   ))}
+                  <li className="border-t border-gray-100">
+                    <Link
+                      href={regionsLink.href}
+                      className="block px-4 py-2 text-sm font-semibold text-orange-600 hover:bg-orange-100 transition-colors duration-150"
+                      onClick={() => setLocationMenuOpen(false)}
+                    >
+                      전체 지역 보기 →
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
 
-            {navItems.slice(2).map((item) => (
-              <Link
-                key={item.key}
-                href={item.href}
-                className={navLinkClasses(item.key)}
-              >
-                {item.label}
-              </Link>
+            {linksAfterRegions.map((item) => (
+              <Link key={item.key} href={item.href} className={navLinkClasses(item.key)}>{item.label}</Link>
             ))}
+
+            {/* lg 미만(태블릿)에서는 폭이 모자라 숨긴다 — 그 폭에선 FloatingDownload가 앱 버튼을 보여준다 */}
+            <button
+              type="button"
+              onClick={openAppStore}
+              data-cta-location="nav_app_download"
+              className="hidden lg:inline-flex whitespace-nowrap rounded-full bg-[#F97316] px-4 py-2 text-sm font-bold text-white transition-colors duration-200 hover:bg-[#EA580C]"
+            >
+              앱 다운로드
+            </button>
           </div>
 
           {/* 모바일 메뉴 버튼 */}
@@ -269,7 +291,7 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
         aria-modal="true"
       >
         <div className="flex flex-col space-y-4">
-          {navItems.slice(0, 2).map((item) => (
+          {linksBeforeRegions.map((item) => (
               <Link key={item.key} href={item.href} onClick={closeMenu} className="text-gray-800 hover:text-[#F97316] font-semibold py-2 text-lg">{item.label}</Link>
           ))}
 
@@ -279,7 +301,7 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
               onClick={() => setMobileLocationMenuOpen(!mobileLocationMenuOpen)}
               className="w-full flex justify-between items-center text-gray-800 hover:text-[#F97316] font-semibold py-2 text-lg"
             >
-              <span>전국 스카이차 찾기</span>
+              <span>{regionsLink.label}</span>
               <ChevronDownIcon className={`w-5 h-5 transition-transform duration-200 ${mobileLocationMenuOpen ? 'rotate-180' : ''}`} />
             </button>
             {mobileLocationMenuOpen && (
@@ -294,11 +316,18 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
                     {location.name}
                   </Link>
                 ))}
+                <Link
+                  href={regionsLink.href}
+                  onClick={closeMenu}
+                  className="text-orange-600 hover:text-[#F97316] font-semibold py-1 pl-2"
+                >
+                  전체 지역 보기 →
+                </Link>
               </div>
             )}
           </div>
 
-          {navItems.slice(2).map((item) => (
+          {linksAfterRegions.map((item) => (
             <Link key={item.key} href={item.href} onClick={closeMenu} className="text-gray-800 hover:text-[#F97316] font-semibold py-2 text-lg">{item.label}</Link>
           ))}
         </div>

@@ -11,6 +11,7 @@ export default function RegionLinks() {
           {LOCATIONS_DATA.map((location) => (
             <li key={location.slug}><Link className="inline-block rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-800 hover:text-orange-700" href={`/locations/${location.slug}`}>{location.name} 스카이차</Link></li>
           ))}
+          <li><Link className="inline-block rounded-xl border border-orange-200 bg-orange-50 px-5 py-3 font-semibold text-orange-700 hover:bg-orange-100" href="/locations">전체 지역 보기 →</Link></li>
         </ul>
       </div>
     </nav>

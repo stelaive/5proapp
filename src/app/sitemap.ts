@@ -44,6 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
+  // 1-1) 전국 지역 허브 (/locations) — 상단 내비 '전국 스카이차 찾기'의 도착지
+  staticPages.push({
+    url: `${baseUrl}/locations`,
+    lastModified: '2026-11-28',
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  })
+
   // 2) 광역 지역 허브 페이지 (/locations/{region}) — generateStaticParams로 생성됨
   const REGION_HUB_SLUGS = ['seoul', 'gyeonggi', 'incheon']
   const regionHubPages: MetadataRoute.Sitemap = REGION_HUB_SLUGS.map((slug) => ({

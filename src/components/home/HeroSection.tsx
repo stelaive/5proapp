@@ -3,6 +3,7 @@
 import React from 'react'
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
+import { openAppStore } from '@/lib/appLink'
 
 // 브랜드 토큰
 const BRAND = '#F97316'
@@ -11,14 +12,7 @@ const BRAND_HOVER = '#EA580C'
 export default function HeroSection() {
   const reduce = useReducedMotion()
 
-  const handleAppDownload = () => {
-    const ua = navigator.userAgent.toLowerCase()
-    if (ua.includes('iphone') || ua.includes('ipad') || ua.includes('ipod')) {
-      window.open('https://apps.apple.com/kr/app/5-%EB%8F%8C%EB%A0%A4%EC%A3%BC%EB%8A%94-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%B0%A8/id6747275589', '_blank')
-    } else {
-      window.open('https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaignid=web_share', '_blank')
-    }
-  }
+  const handleAppDownload = openAppStore
 
   // 진입 애니메이션 (reduced-motion 시 이동 제거)
   const container = {
