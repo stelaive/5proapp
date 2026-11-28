@@ -54,7 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })
 
   // 2) 광역 지역 허브 페이지 (/locations/{region}) — generateStaticParams로 생성됨
-  const REGION_HUB_SLUGS = ['seoul', 'gyeonggi', 'incheon']
+  // 광역 허브 목록은 LOCATIONS_DATA 단일 소스 (지역이 추가되면 자동 반영)
+  const REGION_HUB_SLUGS = LOCATIONS_DATA.map((l) => l.slug)
   const regionHubPages: MetadataRoute.Sitemap = REGION_HUB_SLUGS.map((slug) => ({
     url: `${baseUrl}/locations/${slug}`,
     lastModified: SEO_UPDATED_AT,

@@ -6,6 +6,10 @@ import Image from 'next/image'
 import { LOCATIONS_DATA } from '@/lib/regionData'
 import { ChevronDownIcon } from './icons/ChevronDownIcon';
 import { openAppStore } from '@/lib/appLink'
+import { HUB_CONTENT } from '@/lib/seo'
+
+// 드롭다운 표기는 짧은 이름으로 통일(서울·경기·인천·부산…). 정식 명칭(LOCATIONS_DATA.name)은 허브 제목·breadcrumb에 그대로 쓴다.
+const regionLabel = (loc: { slug: string; name: string }) => HUB_CONTENT[loc.slug]?.label ?? loc.name
 
 interface NavigationProps {
   currentPage?: string
@@ -200,7 +204,7 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
                         className="block px-4 py-2 text-sm text-gray-700 hover:bg-orange-100 hover:text-orange-600 transition-colors duration-150"
                         onClick={() => setLocationMenuOpen(false)}
                       >
-                        {location.name}
+                        {regionLabel(location)}
                       </Link>
                     </li>
                   ))}
@@ -313,7 +317,7 @@ export default function Navigation({ currentPage = 'home', isDarkMode = false }:
                     onClick={closeMenu}
                     className="text-gray-600 hover:text-[#F97316] py-1 pl-2"
                   >
-                    {location.name}
+                    {regionLabel(location)}
                   </Link>
                 ))}
                 <Link

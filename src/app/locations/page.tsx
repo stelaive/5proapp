@@ -29,11 +29,13 @@ function liveCitiesOf(loc: Location): City[] {
   })
 }
 
-const seoulLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'seoul')!)
-const gyeonggiLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'gyeonggi')!)
-const incheonLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'incheon')!)
+// 광역별 상세 페이지 수 — LOCATIONS_DATA 순서대로 (지역이 늘어도 문장이 자동으로 따라간다)
+const regionCounts = LOCATIONS_DATA.map((l) => ({ label: HUB_CONTENT[l.slug]?.label ?? l.name, count: liveCitiesOf(l).length }))
+  .filter((r) => r.count > 0)
+const totalLive = regionCounts.reduce((n, r) => n + r.count, 0)
+const regionNames = regionCounts.map((r) => r.label).join('·')
 
-const DESCRIPTION = `서울 ${seoulLive.length}개 구, 경기 ${gyeonggiLive.length}개 시·군, 인천 ${incheonLive.length}개 군·구의 지역별 스카이차 비용·배차 안내 페이지를 모았습니다. 간판작업·외벽 보수 현장의 구·시를 골라 요금과 준비사항을 확인하세요.`
+const DESCRIPTION = `${regionNames} ${totalLive}개 시·군·구의 지역별 스카이차 비용·배차 안내 페이지를 모았습니다. 간판작업·외벽 보수 현장의 구·시를 골라 요금과 준비사항을 확인하세요.`
 
 export const metadata: Metadata = pageMetadata(
   '전국 스카이차 지역 안내',
@@ -72,7 +74,7 @@ export default function LocationsHubPage() {
           <header className="mb-10">
             <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">전국 스카이차 지역 안내</h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600 sm:text-lg">
-              현재 서울 {seoulLive.length}개 구, 경기 {gyeonggiLive.length}개 시·군, 인천 {incheonLive.length}개 군·구의 지역별 안내 페이지가 있습니다.
+              현재 {regionNames} {totalLive}개 시·군·구의 지역별 안내 페이지가 있습니다.
               섬이나 접경지역처럼 이동·출입 확인이 필요한 현장은 1877-3924로 배차 가능 여부를 먼저 상담해 주세요.
             </p>
           </header>

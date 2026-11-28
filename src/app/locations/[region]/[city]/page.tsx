@@ -8,7 +8,7 @@ import DongPage from '@/components/location/DongPage'
 // 두 번째 깊이(/locations/{a}/{b})는 이 라우트 하나가 모두 처리한다 (10 §6-3, 08 §10-3).
 // 같은 깊이에 동적 세그먼트 폴더를 하나 더 만들 수 없으므로 폴더를 추가하지 않고 여기서 분기한다.
 // 세그먼트 이름이 region·city인 것은 기존 폴더 구조를 유지하기 위함이다.
-//   1) a=광역(seoul|gyeonggi|incheon) & b=그 광역의 라이브 도시 → /locations/{b} 로 308 (기존 동작 그대로 — GSC에 쌓인 주소 보존)
+//   1) a=광역 허브(LOCATIONS_DATA: seoul·gyeonggi·incheon·busan·…) & b=그 광역의 라이브 도시 → /locations/{b} 로 308 (기존 동작 그대로 — GSC에 쌓인 주소 보존)
 //   2) a=라이브 도시 & b=그 도시의 ready 동                      → 동 상세 페이지
 //   3) 그 외                                                     → 404
 type Props = {
