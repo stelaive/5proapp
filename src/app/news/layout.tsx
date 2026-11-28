@@ -37,7 +37,8 @@ export const metadata: Metadata = {
 export default function NewsLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-col min-h-screen">
-      <Navigation currentPage="news" />
+      {/* 본문 배경이 밝아 투명 내비(흰 글씨)가 보이지 않으므로 isDarkMode로 흰 배경·짙은 글씨 고정 */}
+      <Navigation currentPage="news" isDarkMode />
       <main className="flex-grow">{children}</main>
       <Footer />
       <FloatingDownload />

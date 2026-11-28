@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/lib/seo'
-import PricingHeader from './components/PricingHeader'
+import Navigation from '@/components/Navigation'
+import PricingSubNav from './components/PricingSubNav'
 import PricingFooter from './components/PricingFooter'
 import styles from './pricing.module.css'
 
@@ -17,8 +18,11 @@ export default function PricingLayout({
 }) {
   return (
     <div className={styles.page}>
-      <PricingHeader />
+      <a className={styles.skipLink} href="#pricing-content">본문으로 바로가기</a>
+      {/* 상단 내비는 사이트 공용(홈과 동일). 첫 화면 배경이 밝아 isDarkMode로 흰 배경·짙은 글씨 고정 */}
+      <Navigation currentPage="pricing" isDarkMode />
       <main id="pricing-content">
+        <PricingSubNav />
         {children}
       </main>
       <PricingFooter />

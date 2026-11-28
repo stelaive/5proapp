@@ -11,7 +11,8 @@ function formatDate(iso: string) {
 export default function NewsPage() {
   return (
     <div className="bg-gray-50">
-      <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      {/* 상단 여백: 고정(fixed) 내비 높이(모바일 68px·데스크톱 56px)만큼 비워 제목이 내비 밑에 깔리지 않게 */}
+      <div className="mx-auto w-full max-w-3xl px-4 pb-10 pt-24 sm:px-6 sm:pb-14 sm:pt-28">
         <header className="mb-8 border-b border-gray-200 pb-6">
           <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">소식 · 공지사항</h1>
           <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
