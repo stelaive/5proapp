@@ -497,6 +497,7 @@ export default function WhyHere() {
               >
                 <motion.button 
                   onClick={handleAppDownload}
+                  data-cta-location="whyhere_app_download"
                   className="inline-block text-white px-12 py-6 rounded-full text-xl font-bold transition-all duration-300 shadow-xl hover:shadow-2xl border-2 border-white"
                   style={{ backgroundColor: '#F97316' }}
                   onMouseEnter={(e) => {

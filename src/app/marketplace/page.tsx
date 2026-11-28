@@ -142,6 +142,7 @@ export default function Marketplace() {
             >
               <a
                 href={JOBHUB_ANDROID_URL}
+                data-cta-location="marketplace_app_android"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Google Play에서 일거리장터 다운로드"
@@ -155,6 +156,7 @@ export default function Marketplace() {
               </a>
               <a
                 href={JOBHUB_IOS_URL}
+                data-cta-location="marketplace_app_ios"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="App Store에서 일거리장터 다운로드"
@@ -564,6 +566,7 @@ export default function Marketplace() {
           
           <motion.button 
             onClick={handleAppDownload}
+            data-cta-location="marketplace_bottom_app_download"
             className="text-white px-8 py-4 rounded-full text-xl font-bold transition-all inline-flex items-center gap-3"
             style={{ backgroundColor: '#F97316' }}
             onMouseEnter={(e) => {

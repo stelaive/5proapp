@@ -308,6 +308,7 @@ https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaigni
             >
               <motion.button 
                 onClick={downloadApp}
+                data-cta-location="reward_hero_app_download"
                 className="bg-white text-red-600 px-8 md:px-12 py-4 md:py-5 rounded-full font-bold text-lg md:text-xl hover:bg-gray-100 hover:shadow-xl transition-all duration-300 shadow-lg"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
@@ -1052,6 +1053,7 @@ https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaigni
               <div className="text-center">
                 <button 
                   onClick={downloadApp}
+                  data-cta-location="reward_benefit_app_download"
                   className="text-white px-12 py-5 rounded-full font-bold text-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300"
                   style={{ backgroundColor: '#F97316' }}
                   onMouseEnter={(e) => {
@@ -1202,6 +1204,7 @@ https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaigni
           </motion.p>
           <motion.button 
             onClick={downloadApp}
+            data-cta-location="reward_bottom_app_download"
             className="bg-white text-red-600 px-16 py-6 rounded-full font-bold text-2xl hover:bg-gray-100 hover:shadow-lg transform hover:scale-105 transition-all duration-300"
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -1230,6 +1233,7 @@ https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaigni
             <div className="space-y-4">
               <button
                 onClick={openPlayStore}
+                data-cta-location="reward_modal_app_android"
                 className="w-full bg-green-500 text-white py-4 px-6 rounded-xl font-bold text-lg hover:bg-green-600 transition-colors duration-200 flex items-center justify-center space-x-3"
               >
                 <span><Icon name="Bot" size={20} /></span>
@@ -1238,6 +1242,7 @@ https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp&pcampaigni
               
               <button
                 onClick={openAppStore}
+                data-cta-location="reward_modal_app_ios"
                 className="w-full bg-gray-900 text-white py-4 px-6 rounded-xl font-bold text-lg hover:bg-gray-800 transition-colors duration-200 flex items-center justify-center space-x-3"
               >
                 <span><Icon name="Apple" size={20} /></span>

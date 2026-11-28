@@ -44,6 +44,7 @@ export default function CtaSection() {
           <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <a
               href="tel:18773924"
+              data-cta-location="cta_banner_phone"
               aria-label="전화로 바로 예약하기"
               className="tel-raw inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/70 active:scale-[0.98]"
               style={{ backgroundColor: BRAND, textDecoration: 'none' }}
@@ -57,6 +58,7 @@ export default function CtaSection() {
             </a>
             <button
               onClick={handleAppDownload}
+              data-cta-location="cta_banner_app_download"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

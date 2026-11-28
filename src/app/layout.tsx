@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { BRAND_DEFINITION } from '@/lib/answerContent'
 import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/lib/seo'
+import { GTM_ID } from '@/lib/analytics'
+import ClickTracker from '@/components/analytics/ClickTracker'
 
 // ============================================
 // 🔧 여기서 사이트 정보를 수정하세요!
@@ -186,6 +188,18 @@ export default function RootLayout({
   return (
     <html lang="ko">
       <head>
+        {/* Google Tag Manager — <head> 최상단. GA4(G-EF2X7SG1EV)는 GTM이 로드하므로 gtag 스니펫을 따로 넣지 않는다 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`,
+          }}
+        />
+        {/* End Google Tag Manager */}
+
         {/* ============================================ */}
         {/* 🤖 AI 에이전트를 위한 구조화된 데이터 */}
         {/* ============================================ */}
@@ -303,6 +317,18 @@ export default function RootLayout({
         }} />
       </head>
       <body className="font-sans pb-[calc(64px+env(safe-area-inset-bottom,0px))] md:pb-0">
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) */}
+        {/* 전화(tel:)·CTA 클릭 → dataLayer (phone_call_click / cta_click) */}
+        <ClickTracker />
         {children}
       </body>
     </html>

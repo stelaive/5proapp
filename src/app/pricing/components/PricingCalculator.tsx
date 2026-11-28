@@ -92,7 +92,7 @@ export default function PricingCalculator() {
           </dl>
           <div className={styles.estimateTotal}><p>페이백을 반영한 참고 금액</p><div><strong>{numericPrice === null || cashback === null ? '상담 필요' : (numericPrice - cashback).toLocaleString('ko-KR')}</strong>{numericPrice !== null && <span>원</span>}</div><small>최종 결제금액은 현장 조건 확인 후 확정됩니다.</small></div>
         </div>
-        <a href="tel:18773924" className={`tel-raw ${styles.primaryButton}`}><Phone size={18} />이 조건으로 전화 상담<ArrowUpRight size={18} /></a>
+        <a href="tel:18773924" data-cta-location="calculator_phone" className={`tel-raw ${styles.primaryButton}`}><Phone size={18} />이 조건으로 전화 상담<ArrowUpRight size={18} /></a>
         <p className={styles.callHint}>선택한 장비와 작업 시간을 상담 시 알려주세요.</p>
         <div className={styles.estimateTools}>
           <button type="button" onClick={copyEstimate}>{copyState === 'copied' ? <Check size={15} /> : <Copy size={15} />}{copyState === 'copied' ? '복사 완료' : '견적 내용 복사'}</button>

@@ -61,6 +61,7 @@ export default function FloatingDownload() {
         {/* 앱 다운로드 (보조) */}
         <button
           onClick={handleAppDownload}
+          data-cta-location="floating_app_download"
           aria-label="앱 다운로드"
           className="flex min-w-0 flex-1 flex-col text-center leading-none transition-colors active:bg-orange-50"
           style={{ color: BRAND_COLOR }}
@@ -79,6 +80,7 @@ export default function FloatingDownload() {
         {/* 전화 걸기 (강조) */}
         <a
           href={`tel:${PHONE_NUMBER}`}
+          data-cta-location="floating_phone"
           aria-label="전화 걸기"
           className="tel-raw flex min-w-0 flex-1 flex-col text-center leading-none text-white transition-colors active:brightness-95"
           style={{ backgroundColor: BRAND_COLOR, textDecoration: 'none' }}
@@ -108,6 +110,7 @@ export default function FloatingDownload() {
         {/* 전화 걸기 (강조) */}
         <a
           href={`tel:${PHONE_NUMBER}`}
+          data-cta-location="floating_phone"
           className="tel-raw flex w-40 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm text-white shadow-lg transition-all duration-300 hover:shadow-xl active:scale-95"
           style={{ backgroundColor: BRAND_COLOR, minHeight: '44px', textDecoration: 'none' }}
           onMouseEnter={(e) => {
@@ -126,6 +129,7 @@ export default function FloatingDownload() {
         {/* 앱 다운로드 (보조) */}
         <button
           onClick={handleAppDownload}
+          data-cta-location="floating_app_download"
           className="flex w-40 items-center justify-center gap-2 rounded-full bg-white px-4 py-3 text-sm shadow-lg transition-all duration-300 hover:shadow-xl active:scale-95"
           style={{
             color: BRAND_COLOR,

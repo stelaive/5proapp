@@ -101,6 +101,7 @@ export default function HeroSection() {
             >
               <a
                 href="tel:18773924"
+                data-cta-location="hero_phone"
                 aria-label="전화로 바로 예약하기"
                 className="tel-raw inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/70 active:scale-[0.98]"
                 style={{ backgroundColor: BRAND, textDecoration: 'none' }}
@@ -114,6 +115,7 @@ export default function HeroSection() {
               </a>
               <button
                 onClick={handleAppDownload}
+                data-cta-location="hero_app_download"
                 className="inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-4 text-base font-semibold text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
               >
                 앱으로 예약하기 <span aria-hidden="true">→</span>

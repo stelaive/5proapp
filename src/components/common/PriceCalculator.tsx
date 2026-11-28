@@ -145,6 +145,7 @@ const PriceCalculator = () => {
 
                 <a 
                   href="tel:18773924"
+                  data-cta-location="calculator_phone"
                   className="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#F97316]/20"
                 >
                   <Phone className="w-5 h-5 fill-current" />

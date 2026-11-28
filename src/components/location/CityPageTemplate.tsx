@@ -113,6 +113,7 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <a
                 href={telHref}
+                data-cta-location="hero_phone"
                 aria-label={`${data.nameKo} 스카이차 전화 예약`}
                 className="tel-raw inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-lg font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/70 active:scale-[0.98]"
                 style={{ backgroundColor: BRAND, textDecoration: 'none' }}
@@ -321,6 +322,7 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
             <div className="mt-8">
               <a
                 href={telHref}
+                data-cta-location="cta_banner_phone"
                 aria-label={`${data.nameKo} 스카이차 전화 예약`}
                 className="tel-raw inline-flex items-center justify-center gap-2 rounded-full px-10 py-4 text-lg font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/70 active:scale-[0.98]"
                 style={{ backgroundColor: BRAND, textDecoration: 'none' }}

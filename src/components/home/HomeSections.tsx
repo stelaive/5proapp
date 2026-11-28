@@ -275,6 +275,7 @@ export default function HomeSections() {
             </p>
             <a 
               href="tel:18773924"
+              data-cta-location="app_help_phone"
               className="inline-block text-white px-10 py-4 rounded-full font-bold text-lg transform hover:scale-105 transition-all"
               style={{ 
                 backgroundColor: '#F97316',

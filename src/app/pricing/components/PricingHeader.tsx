@@ -47,8 +47,8 @@ export default function PricingHeader() {
           {pageLinks.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className={styles.headerActions}>
-          <a href="#app-download" className={styles.headerDownload}><Download size={16} />앱 다운로드</a>
-          <a href="tel:18773924" className={`tel-raw ${styles.headerPhone}`}><Phone size={15} />견적 상담<ArrowUpRight size={15} /></a>
+          <a href="#app-download" className={styles.headerDownload} data-cta-location="header_app_download"><Download size={16} />앱 다운로드</a>
+          <a href="tel:18773924" data-cta-location="header_phone" className={`tel-raw ${styles.headerPhone}`}><Phone size={15} />견적 상담<ArrowUpRight size={15} /></a>
           <button ref={menuButton} type="button" className={styles.menuButton} aria-expanded={open} aria-controls="pricing-menu" aria-label={open ? '메뉴 닫기' : '메뉴 열기'} onClick={() => setOpen(!open)}>
             {open ? <X size={23} /> : <Menu size={23} />}
           </button>
