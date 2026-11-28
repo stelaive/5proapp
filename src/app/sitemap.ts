@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { LOCATIONS_DATA, LIVE_CITY_SLUGS } from '@/lib/regionData'
 import { SEO_UPDATED_AT } from '@/lib/seo'
-import { LATEST_NEWS_DATE } from '@/lib/newsData'
+import { LATEST_NEWS_DATE, NEWS_ITEMS } from '@/lib/newsData'
 import { allReadyDongs } from '@/lib/dongData'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -100,5 +100,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }))
 
-  return [...staticPages, ...regionHubPages, ...locationPages, ...dongPages]
+  // 5) 소식 상세 (/news/{id}) — src/data/news.json 단일 소스
+  const newsPages: MetadataRoute.Sitemap = NEWS_ITEMS.map((n) => ({
+    url: `${baseUrl}/news/${n.id}`,
+    lastModified: n.date,
+    changeFrequency: 'yearly',
+    priority: 0.5,
+  }))
+
+  return [...staticPages, ...regionHubPages, ...locationPages, ...dongPages, ...newsPages]
 } 

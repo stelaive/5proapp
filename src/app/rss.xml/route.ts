@@ -1,37 +1,37 @@
 import { NextResponse } from 'next/server'
 import { NEWS_ITEMS } from '@/lib/newsData'
 
-// RSS 피드에 포함할 페이지들 정보
+// RSS 피드에 포함할 고정 페이지 정보 (lastModified: 마지막 정리일 2026-11-28 — 페이지를 크게 고치면 함께 갱신)
 const pages = [
   {
     slug: '',
     title: '5프로돌려주는스카이차 - 스카이차 쓰면 이용료 5%를 현금으로 돌려드립니다',
     description: '스카이차 쓸 때마다 이용료의 5%가 현금으로 바로 돌아옵니다. 24시간 콜센터, 투명한 가격의 믿을 수 있는 스카이차 서비스입니다.',
-    lastModified: new Date('2024-12-19'),
+    lastModified: new Date('2026-11-28'),
   },
   {
     slug: 'pricing',
     title: '스카이차 가격표 - 투명하고 합리적인 요금제',
     description: '1톤부터 19톤까지 투명한 스카이차 가격표. 반나절, 하루, 월단위 이용료와 5% 페이백 혜택까지! 지금 확인하세요.',
-    lastModified: new Date('2024-12-19'),
+    lastModified: new Date('2026-11-28'),
   },
   {
     slug: 'whyhere',
-    title: '여긴뭐야? 5% 페이백 서비스 소개',
+    title: '5% 페이백 안내 - 이용료 5% 현금 환급 서비스 소개',
     description: '5프로돌려주는스카이차가 무엇인지 궁금하세요? 5% 페이백 시스템부터 특별 혜택까지 모든 것을 알려드립니다.',
-    lastModified: new Date('2024-12-19'),
+    lastModified: new Date('2026-11-28'),
   },
   {
     slug: 'support',
     title: '고객센터 FAQ - 자주 묻는 질문과 답변',
     description: '스카이차 이용 관련 자주 묻는 질문과 답변. 궁금한 점이 있으시면 1877-3924로 언제든 연락주세요.',
-    lastModified: new Date('2024-12-19'),
+    lastModified: new Date('2026-11-28'),
   },
 ]
 
-// 소식 페이지의 개별 항목도 피드에 포함 (RSS의 본래 용도)
+// 소식 상세 페이지(/news/{id})를 피드에 포함 (RSS의 본래 용도) — src/data/news.json 단일 소스
 const newsEntries = NEWS_ITEMS.map((item) => ({
-  slug: `news#${item.id}`,
+  slug: `news/${item.id}`,
   title: item.title,
   description: item.body[0] ?? '',
   lastModified: new Date(item.date),
