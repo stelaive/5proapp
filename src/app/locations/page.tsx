@@ -32,8 +32,9 @@ function liveCitiesOf(loc: Location): City[] {
 const seoulLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'seoul')!)
 const gyeonggiLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'gyeonggi')!)
 const gyeonggiNames = gyeonggiLive.map((c) => c.name.replace(/시$/, '')).join('·')
+const incheonLive = liveCitiesOf(LOCATIONS_DATA.find((l) => l.slug === 'incheon')!)
 
-const DESCRIPTION = `서울 ${seoulLive.length}개 구와 경기 ${gyeonggiNames}의 지역별 스카이차 비용·배차 안내 페이지를 모았습니다. 간판작업·외벽 보수 현장의 구·시를 골라 요금과 준비사항을 확인하세요.`
+const DESCRIPTION = `서울 ${seoulLive.length}개 구, 경기 ${gyeonggiNames}, 인천 ${incheonLive.length}개 군·구의 지역별 스카이차 비용·배차 안내 페이지를 모았습니다. 간판작업·외벽 보수 현장의 구·시를 골라 요금과 준비사항을 확인하세요.`
 
 export const metadata: Metadata = pageMetadata(
   '전국 스카이차 지역 안내',
@@ -72,8 +73,8 @@ export default function LocationsHubPage() {
           <header className="mb-10">
             <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">전국 스카이차 지역 안내</h1>
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-600 sm:text-lg">
-              현재 서울 {seoulLive.length}개 구와 경기 {gyeonggiLive.length}개 시({gyeonggiNames})의 지역별 안내 페이지가 있습니다.
-              인천과 그 밖의 경기 지역은 광역 안내 페이지에서 확인하시거나 1877-3924로 배차 가능 여부를 상담해 주세요.
+              현재 서울 {seoulLive.length}개 구, 경기 {gyeonggiLive.length}개 시({gyeonggiNames}), 인천 {incheonLive.length}개 군·구의 지역별 안내 페이지가 있습니다.
+              그 밖의 경기 지역은 경기 안내 페이지에서 확인하시거나 1877-3924로 배차 가능 여부를 상담해 주세요.
             </p>
           </header>
 
