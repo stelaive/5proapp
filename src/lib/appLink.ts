@@ -1,5 +1,5 @@
 // '5% 돌려주는 스카이차' 앱 스토어 링크 — 앱 다운로드 버튼들이 공유하는 단일 소스.
-// (예전에는 HeroSection·CtaSection·FloatingDownload·whyhere가 같은 함수를 각자 복사해 두었다)
+// (예전에는 여러 컴포넌트가 같은 함수를 각자 복사해 두었다. 메인은 home/AppStoreButton이 사용)
 
 export const APP_STORE_URL =
   'https://apps.apple.com/kr/app/5-%EB%8F%8C%EB%A0%A4%EC%A3%BC%EB%8A%94-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%B0%A8/id6747275589'

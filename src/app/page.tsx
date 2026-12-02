@@ -1,9 +1,6 @@
 import React from 'react'
 import { BRAND_NAME, SITE_URL } from '@/lib/seo'
 import { pageMetadata } from '@/lib/seo'
-import AnswerSummary from '@/components/seo/AnswerSummary'
-import WorkGuide from '@/components/seo/WorkGuide'
-import RegionLinks from '@/components/seo/RegionLinks'
 
 export const metadata = pageMetadata(
   '스카이차 대여·고소작업차 임대 | 간판작업 견적',
@@ -15,13 +12,14 @@ export const metadata = pageMetadata(
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/common/Footer'
 import FloatingDownload from '@/components/FloatingDownload'
-import HeroSection from '@/components/home/HeroSection'
-import ProblemSection from '@/components/home/sections/ProblemSection'
-import ServiceSection from '@/components/home/sections/ServiceSection'
-import FaqSection from '@/components/home/sections/FaqSection'
-import CtaSection from '@/components/home/sections/CtaSection'
+import {
+  HeightGuide, MainCta, MainFaq, MainHero, PaybackSection, RegionRow, SiteFeed, StepsSection, TrustStrip,
+} from '@/components/home/MainSections'
+import styles from '@/components/home/main.module.css'
 
-// 메인 페이지는 Server Component. 각 섹션은 애니메이션/인터랙션을 위한 클라이언트 컴포넌트.
+// 메인 페이지는 Server Component. 클릭 동작이 필요한 곳(앱 버튼·페이백 계산기)만 클라이언트 컴포넌트.
+// 섹션 순서(시안 v2 그대로): 히어로 → 신뢰 줄 → 최근 현장 → 높이별 장비 → 5% 계산 → 이용 순서
+//   → 지역 링크 한 줄 → 자주 묻는 질문 → 전화 상담
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -30,25 +28,21 @@ export default function Home() {
         name: BRAND_NAME, alternateName: '5프로스카이차', url: SITE_URL,
         inLanguage: 'ko-KR', publisher: { '@id': `${SITE_URL}/#organization` },
       }) }} />
-      <Navigation currentPage="home" />
+      {/* 히어로 배경이 밝아 투명 내비(흰 글씨)가 보이지 않으므로 isDarkMode로 흰 배경·짙은 글씨 고정 */}
+      <Navigation currentPage="home" isDarkMode />
 
-      <main className="flex-grow">
-        {/* 1. 히어로 */}
-        <HeroSection />
-        <AnswerSummary kind="home" />
-        {/* 2. 문제 제기 */}
-        <ProblemSection />
-        {/* 3. 서비스(해결) */}
-        <ServiceSection />
-        <WorkGuide />
-        <RegionLinks />
-        {/* 4. FAQ */}
-        <FaqSection />
-        {/* 5. CTA */}
-        <CtaSection />
+      <main className={`flex-grow ${styles.page}`}>
+        <MainHero />
+        <TrustStrip />
+        <SiteFeed />
+        <HeightGuide />
+        <PaybackSection />
+        <StepsSection />
+        <RegionRow />
+        <MainFaq />
+        <MainCta />
       </main>
 
-      {/* 6. 푸터 */}
       <Footer />
       <FloatingDownload />
     </div>

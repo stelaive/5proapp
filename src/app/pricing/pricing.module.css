@@ -268,6 +268,10 @@
 .storeLinks a:hover { border-color: #869ed8; color: var(--blue); }
 .footerBottom { border-top: 1px solid #e5eaf2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; font-size: 9px; color: #66758b; letter-spacing: 0; }
 .footerBottom a { display: inline-flex; align-items: center; gap: 7px; }
+.footerBizInfo { border-top: 1px solid #e5eaf2; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 16px 0; font-size: 12px; color: #66758b; }
+.footerBizInfo div { display: flex; gap: 6px; }
+.footerBizInfo dt { color: #94a3b8; }
+.footerBizInfo dd { margin: 0; color: #334155; }
 .mobileDock { display: none; }
 
 @media (max-width: 1199px) {
