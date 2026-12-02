@@ -1,5 +1,5 @@
 import { GANGDONG_DATA } from '@/lib/regionData'
-import { cityMetadata } from '@/lib/seo'
+import { cityMetadata } from '@/lib/cityMetadata'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/common/Footer'
 import FloatingDownload from '@/components/FloatingDownload'

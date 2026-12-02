@@ -1,58 +1,34 @@
 import type { Metadata } from 'next'
-import type { RegionData } from '@/lib/regionData'
+import type { RegionData } from './regionData'
+import { LOCATIONS_DATA } from './regionData'
+import { HUB_CONTENT, pageMetadata } from './seo'
 
-const SITE_URL = 'https://www.5prosky.com'
+// seo.ts에 두면 regionData(→ seo의 PRICE_NOTICE)와 순환 import가 되어 빌드 시 초기화 오류가 난다.
+// 그래서 지역 상세 페이지 메타는 이 파일에서 만든다 (각 locations/*/layout.tsx가 import).
 
 /**
- * 도시(자치구) 페이지 공통 메타데이터 빌더.
- * 타이틀 키워드는 붙여쓰기 형태(`${nameShort}스카이차`)로 통일.
+ * 지역 상세 페이지 전체 이름: 상위 광역 라벨 + 지역명 ('서울 강남구', '경기 수원시', '강원 춘천시').
+ * 지역명에 이미 광역명이 들어 있으면('부산 동구', '인천 서해구', '경기 광주시', '세종시') 그대로 쓴다.
  */
-export function buildCityMetadata(data: RegionData): Metadata {
-  const areas = data.subAreas.slice(0, 6)
-  const url = `${SITE_URL}/locations/${data.slug}`
+export function cityFullName(data: RegionData): string {
+  const parent = LOCATIONS_DATA.find((loc) =>
+    (loc.groups?.flatMap((g) => g.cities) || loc.cities || []).some((c) => c.slug === data.slug))
+  const label = parent ? HUB_CONTENT[parent.slug]?.label : undefined
+  return label && !data.nameKo.startsWith(label) ? `${label} ${data.nameKo}` : data.nameKo
+}
 
-  // localIntro가 있으면 구별 고유 문장으로 description 차별화 (중복 신호 해소)
-  const description = data.localIntro
-    ? `${data.localIntro} 작업 완료 시 5% 현금 페이백! ${data.phone}`
-    : `${data.nameKo}(${areas.join('·')}) 스카이차 빠른 배차. 1톤·3.5톤·5톤 고소작업차 당일 출동, 작업 완료 시 5% 현금 페이백! ${data.phone}`
-
-  return {
-    title: `${data.nameShort}스카이차 | ${data.phone} | 5% 페이백해주는 스카이차`,
-    description,
-    keywords: [
-      `${data.nameShort}스카이차`,
-      ...areas.map((area) => `${area}스카이차`),
-      `${data.nameKo}스카이차`,
-      `${data.nameShort}고소작업차`,
-      '1톤스카이차',
-      '3.5톤스카이차',
-      '5톤스카이차',
-      '스카이차가격',
-      '스카이차비용',
-      '굴절스카이차',
-    ],
-    openGraph: {
-      title: `${data.nameShort}스카이차 | ${data.phone} | 5% 페이백`,
-      description: `${data.nameKo} 전지역 30분 내 배차. 쓰고 돌려받는 5% 캐시백 혜택을 지금 확인하세요.`,
-      url,
-      siteName: '5프로스카이차',
-      locale: 'ko_KR',
-      type: 'website',
-      images: [
-        {
-          url: `${SITE_URL}/images/5pro-logo-main.png`,
-          width: 1200,
-          height: 630,
-          alt: `${data.nameShort} 스카이차 5% 페이백`,
-        },
-      ],
-    },
-    alternates: {
-      canonical: url,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  }
+// 타이틀·설명 형식 (2026-12 변경): 검색 결과에서 '상위 지역 + 시·구 + 스카이차'가 바로 보이고,
+// 설명 앞부분에 장비 범위·배차 시간·페이백이 오도록 한다. 지역 고유 문장은 본문(localIntro)에서 차별화한다.
+export function cityMetadata(data: RegionData): Metadata {
+  const full = cityFullName(data)
+  // 붙여쓰기 키워드('강남스카이차')는 기존 규칙 유지 — 공백 있는 이름은 띄운다 ('인천 서해구 스카이차')
+  const label = data.slug === 'junggu' ? '서울 중구' : data.nameShort
+  const kw = `${label}${label.includes(' ') ? ' ' : ''}스카이차`
+  const areas = data.subAreas.slice(0, 4).join('·')
+  return pageMetadata(
+    `${full} 스카이차 | ${data.nameKo} 스카이 임대·배차`,
+    `${full} 스카이차·스카이 임대 5프로돌려주는스카이차. ${areas} 등 ${data.nameKo} 현장에 1톤~19톤(75m) 장비 24시간 배차 상담, 이용료 5% 현금 페이백. 상담 ${data.phone}`,
+    `/locations/${data.slug}`,
+    [`${full} 스카이차`, `${full} 스카이`, kw, `${data.nameKo} 스카이차 임대`, `${data.nameKo} 고소작업차`, `${data.nameKo} 스카이차 비용`],
+  )
 }
