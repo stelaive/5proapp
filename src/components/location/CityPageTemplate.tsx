@@ -4,7 +4,8 @@ import React from 'react'
 import Link from 'next/link'
 import AnswerSummary from '@/components/seo/AnswerSummary'
 import WorkGuide from '@/components/seo/WorkGuide'
-import { LOCATIONS_DATA } from '@/lib/regionData'
+import { LOCATIONS_DATA, LIVE_CITY_SLUGS, getRegionData } from '@/lib/regionData'
+import type { Location } from '@/lib/regionData'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import type { RegionData } from '@/lib/regionData'
@@ -27,8 +28,26 @@ const fadeInUp = {
   viewport: { once: true, margin: '-80px' },
 }
 
+// 인근 지역 링크: data.nearby(실제 인접 시·구)를 우선 쓰고, 없으면 같은 광역의 다른 시·구 6곳을
+// 자기 위치 다음 순서부터 골라 페이지마다 링크 묶음이 달라지게 한다.
+function getNearbyLinks(data: RegionData, parent: Location | undefined): { slug: string; name: string }[] {
+  if (data.nearby && data.nearby.length > 0) {
+    return data.nearby
+      .map((slug) => getRegionData(slug))
+      .filter((d): d is RegionData => d !== null)
+      .map((d) => ({ slug: d.slug, name: d.nameKo }))
+  }
+  const siblings = parent ? (parent.groups?.flatMap((group) => group.cities) || parent.cities || []) : []
+  const live = siblings.filter((city) => LIVE_CITY_SLUGS.includes(city.slug))
+  const idx = live.findIndex((city) => city.slug === data.slug)
+  if (idx < 0) return []
+  const rotated = [...live.slice(idx + 1), ...live.slice(0, idx)]
+  return rotated.slice(0, 6).map((city) => ({ slug: city.slug, name: getRegionData(city.slug)?.nameKo ?? city.name }))
+}
+
 export default function CityPageTemplate({ data }: { data: RegionData }) {
   const parent = LOCATIONS_DATA.find((location) => (location.groups?.flatMap((group) => group.cities) || location.cities || []).some((city) => city.slug === data.slug))
+  const nearbyLinks = getNearbyLinks(data, parent)
   const telHref = `tel:${data.phone.replace(/-/g, '')}`
   const readyDongs = getReadyDongs(data.slug)
   const standardFaq = data.faq && data.faq.length > 0 ? data.faq : buildCityFaq(data)
@@ -113,6 +132,21 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
           </motion.div>
         </div>
       </section>
+
+      {/* 지역 소개 — 히어로 바로 아래. 지역 고유 문장을 애니메이션 없이 초기 HTML에 그대로 노출한다. */}
+      {data.localIntro && (
+        <section aria-labelledby="city-intro" className="border-b border-gray-100 bg-white py-10 md:py-12">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 id="city-intro" className="text-xl font-bold text-gray-900 md:text-2xl">
+              {data.nameKo} 스카이차 현장 특성
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-gray-700 md:text-lg">{data.localIntro}</p>
+            <p className="mt-4 text-sm text-gray-600">
+              주요 작업 권역: {data.subAreas.slice(0, 5).join(' · ')}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 섹션 2. 요금 (계산기 + 요금표) — 하나의 회색존으로 통합 */}
       <AnswerSummary kind="region" data={data} />
@@ -209,9 +243,9 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
             <h2 id="city-coverage" className="font-jalnan text-2xl font-bold text-gray-900 md:text-3xl">
               {data.nameKo} 전 지역 신속 배차
             </h2>
-            {data.localIntro && (
-              <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg">{data.localIntro}</p>
-            )}
+            <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg">
+              아래 동네 외에도 {data.nameKo} 현장 주소를 알려주시면 장비 일정과 진입 조건을 확인해 배차 가능 여부를 안내합니다.
+            </p>
           </motion.div>
 
           {/* 동네 칩 */}
@@ -268,6 +302,42 @@ export default function CityPageTemplate({ data }: { data: RegionData }) {
           )}
         </div>
       </section>
+
+      {/* 인근 지역 내부 링크 — data.nearby 우선, 없으면 같은 광역의 다른 시·구 */}
+      {nearbyLinks.length > 0 && (
+        <section aria-labelledby="city-nearby" className="border-t border-gray-100 bg-white py-12">
+          <div className="mx-auto max-w-3xl px-4 text-center">
+            <h2 id="city-nearby" className="text-xl font-bold text-gray-900 md:text-2xl">
+              {data.nameKo} 인근 지역 스카이차
+            </h2>
+            <p className="mt-3 text-sm text-gray-600">
+              현장이 경계에 걸쳐 있거나 여러 곳을 이어서 작업한다면 인근 지역 안내도 함께 확인하세요.
+            </p>
+            <ul className="mt-6 flex flex-wrap justify-center gap-2">
+              {nearbyLinks.map((n) => (
+                <li key={n.slug}>
+                  <Link
+                    href={`/locations/${n.slug}`}
+                    className="inline-block rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-[#F97316] hover:text-[#F97316]"
+                  >
+                    {n.name} 스카이차
+                  </Link>
+                </li>
+              ))}
+              {parent && (
+                <li>
+                  <Link
+                    href={`/locations/${parent.slug}`}
+                    className="inline-block rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-sm font-semibold text-orange-800 transition-colors hover:border-[#F97316]"
+                  >
+                    {parent.name} 전체 지역 보기
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* 섹션 5. FAQ */}
       <section aria-labelledby="city-faq" className="bg-white py-16">

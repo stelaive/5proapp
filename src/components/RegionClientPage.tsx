@@ -7,6 +7,8 @@ import StickyRegionNav from '@/components/StickyRegionNav';
 import BackToTopButton from '@/components/BackToTopButton';
 import { Location, City, LIVE_CITY_SLUGS } from '@/lib/regionData';
 import { HUB_CONTENT, SITE_URL } from '@/lib/seo';
+import { HUB_DETAIL } from '@/lib/hubDetail';
+import { getRegionData } from '@/lib/regionData';
 
 interface RegionClientPageProps {
   location: Location;
@@ -53,6 +55,16 @@ export default function RegionClientPage({ location }: RegionClientPageProps) {
   }, [location.isGrouped]);
 
   const content = HUB_CONTENT[location.slug];
+  const detail = HUB_DETAIL[location.slug];
+  const faqJsonLd = detail && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: detail.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
   const title = `${location.name} 스카이차 대여·비용 안내`;
   const renderCity = (city: City) => {
     const live = LIVE_CITY_SLUGS.includes(city.slug);
@@ -100,6 +112,12 @@ export default function RegionClientPage({ location }: RegionClientPageProps) {
               {content.description}
             </p>
           </header>
+          {detail && (
+            <section aria-labelledby="hub-intro" className="mx-auto mb-10 max-w-3xl">
+              <h2 id="hub-intro" className="text-2xl font-bold text-gray-900">{content.label} 스카이차 현장 특성</h2>
+              <p className="mt-4 text-lg leading-relaxed text-gray-700">{detail.intro}</p>
+            </section>
+          )}
           <AnswerSummary kind="hub" name={location.name} />
           <nav aria-label="현재 위치" className="mb-8 text-sm text-gray-600"><Link className="underline" href="/">홈</Link> / <span aria-current="page">{location.name} 스카이차</span></nav>
           <section id="region-consultation" className="mb-10 scroll-mt-28 rounded-2xl border border-orange-100 bg-orange-50 p-6 md:p-8">
@@ -113,6 +131,32 @@ export default function RegionClientPage({ location }: RegionClientPageProps) {
             </div>
             <p className="mt-5 text-sm text-gray-600">당일·야간 및 상세 안내가 없는 지역은 현장 주소로 배차 가능 여부를 먼저 문의해 주세요.</p>
           </section>
+
+          {detail && (
+            <section aria-labelledby="hub-zones" className="mb-12">
+              <h2 id="hub-zones" className="text-2xl font-bold text-gray-900">{content.label} 주요 작업 권역</h2>
+              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {detail.zones.map((zone) => {
+                  const links = Array.from(new Set(zone.slugs))
+                    .map((slug) => getRegionData(slug))
+                    .filter((d): d is NonNullable<typeof d> => d !== null);
+                  return (
+                    <li key={zone.name} className="rounded-2xl border border-gray-200 bg-white p-5">
+                      <h3 className="text-lg font-bold text-gray-900">{zone.name}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-gray-600">{zone.desc}</p>
+                      <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm font-semibold">
+                        {links.map((d) => (
+                          <Link key={d.slug} href={`/locations/${d.slug}`} className="text-orange-800 underline underline-offset-4">
+                            {d.nameKo} 스카이차
+                          </Link>
+                        ))}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
 
           {location.isGrouped && location.groups ? (
             <div className="space-y-12 md:space-y-16">
@@ -137,6 +181,21 @@ export default function RegionClientPage({ location }: RegionClientPageProps) {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
               {location.cities?.map(renderCity)}
             </div>
+          )}
+
+          {detail && faqJsonLd && (
+            <section aria-labelledby="hub-faq" className="mx-auto mt-16 max-w-3xl">
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+              <h2 id="hub-faq" className="text-2xl font-bold text-gray-900">{content.label} 스카이차 자주 묻는 질문</h2>
+              <dl className="mt-6 space-y-4">
+                {detail.faq.map((item) => (
+                  <div key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5">
+                    <dt className="font-bold text-gray-900">{item.q}</dt>
+                    <dd className="mt-2 leading-relaxed text-gray-700">{item.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           )}
         </div>
       </div>

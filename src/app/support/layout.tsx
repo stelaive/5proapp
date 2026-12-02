@@ -5,7 +5,7 @@ import FloatingDownload from '@/components/FloatingDownload'
 
 export const metadata: Metadata = {
   title: '앱 고객센터 FAQ',
-  description: '5프로돌려주는스카이차 앱 자주 묻는 질문. 작업일지·포인트 확인 등 앱 기능, 5% 페이백 적립, 포인트 출금 신청 방법을 정리했습니다. 고객센터 1877-3924.',
+  description: '스카이차 예약 방법, 반나절 4시간·하루 8시간 요금 기준, 부가세·추가 비용, 5% 페이백 적립과 포인트 출금 방법을 정리한 고객센터 안내입니다. 24시간 상담 1877-3924.',
   keywords: '고객센터, 스카이차 문의, 자주 묻는 질문, 페이백 신청, 배차 문의, 1877-3924',
   // 페이지 고유 정규 URL — 없으면 루트 layout의 canonical('/')을 상속해
   // 이 페이지가 홈의 중복으로 취급된다.
