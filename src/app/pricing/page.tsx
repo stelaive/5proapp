@@ -6,7 +6,7 @@ import { PRICE_NOTICE } from '@/lib/seo'
 import { LOCATIONS_DATA } from '@/lib/regionData'
 import PricingCalculator from './components/PricingCalculator'
 import PricingRatesCarousel from './components/PricingRatesCarousel'
-import { cashbackFor, pricingDurations, pricingEquipment, won } from './pricing-data'
+import { cashbackFor, pricingDurations, pricingEquipment, tonnageCards, won } from './pricing-data'
 import styles from './pricing.module.css'
 
 const priceJsonLd = {
@@ -98,6 +98,23 @@ export default function PricingPage() {
             <div><FileCheck2 size={22} /><p><strong>공개된 기준 요금</strong><span>장비·시간별 동일한 데이터로 계산합니다.</span></p></div>
             <div><Wallet size={22} /><p><strong>이용료의 5% 페이백</strong><span>작업 완료 후 앱에서 적립을 확인하세요.</span></p></div>
             <div><MapPin size={22} /><p><strong>내 현장에 맞춘 배차 상담</strong><span>주소와 일정으로 배차 가능 여부를 확인합니다.</span></p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 톤수별 비용 — '3.5톤 스카이차 비용'·'5톤 스카이차 비용' 같은 검색어에 그대로 답하는 소제목. 금액은 priceData 단일 소스 */}
+      <section id="ton-prices" className={styles.tonSection} aria-labelledby="ton-heading">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>TONNAGE GUIDE</p><h2 id="ton-heading">톤수별 스카이차 비용·요금 정리</h2><p>스카이차 요금은 장비 톤수와 이용 시간으로 정해집니다. 아래 스카이차가격은 위 가격표와 같은 기준 요금이며, 작업 높이·진입 조건에 따라 최종 견적이 달라질 수 있습니다.</p></div></div>
+          <div className={styles.tonGrid}>
+            {tonnageCards.map((card) => (
+              <article key={card.equipment} className={styles.tonCard}>
+                <h3>{card.heading}</h3>
+                <p className={styles.tonPrice}>{card.priceLine}</p>
+                <p>{card.use}</p>
+                <p className={styles.tonCashback}><Wallet size={14} />하루 이용 시 5% 페이백 <strong>{card.cashback}</strong></p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

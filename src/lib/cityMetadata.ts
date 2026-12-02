@@ -32,3 +32,21 @@ export function cityMetadata(data: RegionData): Metadata {
     [`${full} 스카이차`, `${full} 스카이`, kw, `${data.nameKo} 스카이차 임대`, `${data.nameKo} 고소작업차`, `${data.nameKo} 스카이차 비용`],
   )
 }
+
+/**
+ * 동 상세 페이지(/locations/{city}/{dong}) 메타 — 지역 상세와 같은 형식.
+ * 예) '경기 군포시 산본동 스카이차 | 산본동 스카이 임대·배차'
+ */
+export function dongMetadata(
+  city: RegionData,
+  dong: { slug: string; name: string; aliases?: string[] },
+): Metadata {
+  const full = `${cityFullName(city)} ${dong.name}`
+  const aliases = (dong.aliases ?? []).filter((a) => a !== dong.name)
+  return pageMetadata(
+    `${full} 스카이차 | ${dong.name} 스카이 임대·배차`,
+    `${full} 스카이차·스카이 임대 5프로돌려주는스카이차. ${city.nameKo} ${dong.name} 현장에 1톤~19톤(75m) 장비 24시간 배차 상담, 이용료 5% 현금 페이백. 상담 ${city.phone}`,
+    `/locations/${city.slug}/${dong.slug}`,
+    [`${full} 스카이차`, `${full} 스카이`, `${dong.name} 스카이차`, `${city.nameShort} ${dong.name} 스카이차`, ...aliases.map((a) => `${a} 스카이차`), `${dong.name} 스카이차 임대`],
+  )
+}

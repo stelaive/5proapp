@@ -21,8 +21,13 @@ export const QUOTE_CHECKS = [
   { name: '설치 공간', question: '차량이 진입하고 장비를 설치할 공간이 있나요?', description: '진입로 폭과 차량 설치 위치, 보행자·차량 통행 공간을 확인합니다. 현장 사진만으로 확정하기 어려운 조건은 담당자의 추가 확인이 필요합니다.' },
 ]
 
+const fiveTon = defaultPriceData[1]
+const payback = (n: number | string) => (typeof n === 'number' ? formatWon(Math.floor(n * 0.05)) : '상담 필요')
+
 export const COST_QUESTIONS = [
   { q: '스카이차비용은 얼마인가요?', a: `${PRICE_ANSWER} ${COST_LIMIT}` },
+  { q: '3.5톤 스카이차 비용은 얼마인가요?', a: `3.5톤 스카이차는 1톤과 같은 요금 구간(${compact.equipment})으로 30분 ${formatWon(compact.shortTime)}, 1시간 ${formatWon(compact.oneHour)}, 반나절(4시간) ${formatWon(compact.halfDay)}, 하루(8시간) ${formatWon(compact.fullDay)}입니다. 기준 시간을 넘기면 시간당 ${formatWon(compact.additional)}이 추가되고, 하루 이용 시 5% 페이백은 ${payback(compact.fullDay)}입니다. ${COST_LIMIT}` },
+  { q: '5톤 스카이차 하루 요금은 얼마인가요?', a: `5톤(45m) 스카이차 하루(8시간) 요금은 ${formatWon(fiveTon.fullDay)}입니다. 30분 ${formatWon(fiveTon.shortTime)}, 1시간 ${formatWon(fiveTon.oneHour)}, 반나절(4시간) ${formatWon(fiveTon.halfDay)}이며, 기준 시간을 넘기면 시간당 ${formatWon(fiveTon.additional)}이 추가됩니다. 하루 이용 시 5% 페이백은 ${payback(fiveTon.fullDay)}입니다. ${PRICE_NOTICE}` },
   { q: '간판작업 비용과 스카이차 대여료는 같은가요?', a: '같지 않습니다. 간판작업 견적에는 간판 제작, 설치·철거 인력, 폐기물 처리 등이 포함될 수 있습니다. 이 가격표는 스카이차 장비 이용 기준 요금입니다. 필요한 시공 범위와 장비 대여 범위를 나눠 문의해 주세요.' },
   { q: '반나절·하루 요금은 몇 시간 기준인가요?', a: '반나절은 4시간, 하루는 8시간 기준입니다. 현장 대기나 장비 이동 시간의 산정 방식, 작업 시작·종료 시각은 예약할 때 확인해 주세요.' },
   { q: '시간을 초과하면 추가 비용이 있나요?', a: `${defaultPriceData[0].equipment}의 추가 시간 요금은 시간당 ${formatWon(defaultPriceData[0].additional)}, ${defaultPriceData[1].equipment}은 시간당 ${formatWon(defaultPriceData[1].additional)}으로 가격표에 안내합니다. 협의로 표시된 장비와 야간·주말 조건은 상담이 필요합니다. ${PRICE_NOTICE}` },

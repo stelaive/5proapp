@@ -540,3 +540,16 @@
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* 톤수별 스카이차 비용 (#ton-prices) */
+.tonSection { padding: 56px 0 64px; background: var(--soft); }
+.tonGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tonCard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; }
+.tonCard h3 { margin: 0; font-size: 17px; font-weight: 750; letter-spacing: -.03em; color: var(--ink); }
+.tonCard p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+.tonCard .tonPrice { color: var(--ink); font-weight: 650; }
+.tonCard .tonCashback { margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.tonCashback svg { color: var(--orange); }
+.tonCashback strong { color: var(--orange); font-weight: 750; }
+@media (max-width: 1199px) { .tonGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .tonSection { padding: 44px 0 48px; } .tonGrid { grid-template-columns: 1fr; } }

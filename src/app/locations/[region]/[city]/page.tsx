@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { permanentRedirect, notFound } from 'next/navigation'
 import { LOCATIONS_DATA, LIVE_CITY_SLUGS, getRegionData } from '@/lib/regionData'
 import { getReadyDong, getReadyDongs, allReadyDongs } from '@/lib/dongData'
-import { pageMetadata } from '@/lib/seo'
+import { dongMetadata } from '@/lib/cityMetadata'
 import DongPage from '@/components/location/DongPage'
 
 // 두 번째 깊이(/locations/{a}/{b})는 이 라우트 하나가 모두 처리한다 (10 §6-3, 08 §10-3).
@@ -46,12 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = LIVE_CITY_SET.has(a) ? getRegionData(a) : null
   const dong = city ? getReadyDong(a, b) : null
   if (!city || !dong) return {}
-  return pageMetadata(
-    `${dong.name} 스카이차 | ${city.nameKo} ${dong.name} 간판·외벽 작업 장비`,
-    `${dong.uniqueFact.split('. ')[0]}. ${dong.name} 현장에 맞는 장비와 요금, 예약 전 확인할 점을 안내합니다. 상담 ${city.phone}.`,
-    `/locations/${a}/${b}`,
-    [`${dong.name} 스카이차`, `${city.nameShort} ${dong.name} 스카이차`, ...(dong.aliases ?? []).map((x) => `${x} 스카이차`), `${dong.name} 간판작업`],
-  )
+  // 지역 상세(lib/cityMetadata.ts)와 같은 형식: '경기 군포시 산본동 스카이차 | 산본동 스카이 임대·배차'
+  return dongMetadata(city, dong)
 }
 
 export default async function LocationsSecondLevelPage({ params }: Props) {

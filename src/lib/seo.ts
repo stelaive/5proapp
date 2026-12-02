@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = 'https://www.5prosky.com'
 export const BRAND_NAME = '5프로돌려주는스카이차'
-// 최신 콘텐츠 개편일 — 가격표 개편(2026-11-10) 반영. sitemap의 lastModified 기준값으로 쓰인다.
-export const SEO_UPDATED_AT = '2026-11-10'
+// 최신 콘텐츠 개편일 — 지역 메타·가격표 톤수별 비용 보강(2026-12-02) 반영. sitemap의 lastModified 기준값으로 쓰인다.
+export const SEO_UPDATED_AT = '2026-12-02'
 
 // 대표 공유 이미지(OG/Twitter) 단일 기준.
 // 루트 layout.tsx도 이 값을 그대로 쓰므로 이미지 경로는 여기 한 곳만 고치면 된다.
