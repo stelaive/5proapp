@@ -2,12 +2,16 @@ import React from 'react'
 import { BRAND_NAME, SITE_URL } from '@/lib/seo'
 import { pageMetadata } from '@/lib/seo'
 
-export const metadata = pageMetadata(
-  '스카이차 대여·고소작업차 임대 | 간판작업 견적',
-  '간판 설치·교체·철거, 외벽 보수에 필요한 스카이차 대여를 상담하세요. 작업 높이와 현장 조건에 맞는 장비, 스카이차비용·가격표와 지역별 배차 안내를 확인할 수 있습니다. 1877-3924.',
+// 네이버 서치어드바이저 권장: 설명 80자 이내.
+// pageMetadata는 og:title·twitter:title에 ' | 브랜드'를 붙이고, 루트 page에는 layout의 title.template이
+// 적용되지 않으므로 <title>은 absolute로 같은 문구를 지정한다.
+const homeMetadata = pageMetadata(
+  '스카이차 대여·비용·당일배차',
+  '1톤, 3.5톤, 5톤 스카이차 당일배차. 간판·외벽·공장 전 업종 맞춤 장비, 투명한 가격표와 5% 혜택 안내. 1877-3924',
   '/',
   ['스카이차 대여', '고소작업차 임대', '간판작업 스카이차', '간판 교체 스카이차', '스카이차비용'],
 )
+export const metadata = { ...homeMetadata, title: { absolute: `스카이차 대여·비용·당일배차 | ${BRAND_NAME}` } }
 
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/common/Footer'
