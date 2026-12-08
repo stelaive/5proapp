@@ -450,3 +450,11 @@
 - **왜 `title.absolute`:** 루트 layout의 `title.template`은 같은 세그먼트의 `app/page.tsx`에는 적용되지 않는다(기존 네이버 진단 제목에도 브랜드가 없었음). 그래서 `<title>`에 브랜드까지 넣어 직접 지정했고, og/twitter 제목은 `pageMetadata`가 붙이는 ` | 브랜드`로 같은 문구가 된다.
 - **왜 `layout.tsx`는 안 건드림:** `SITE_INFO.homeTitle`·`description`은 자체 메타가 없는 하위 페이지의 기본값으로 상속될 수 있어 "다른 페이지는 건드리지 말 것" 지시에 따라 유지. 메인 페이지 출력에는 영향 없음.
 - **확인:** 개발 서버에서 `/`와 `/locations/anyang`의 메타 출력 확인 — 지역 페이지는 기존 고유 메타 그대로.
+
+### D-50. rss.xml — 사이트맵 전체(180개)를 피드에 넣고, 문구는 각 페이지 메타와 같은 소스로
+
+- **무엇을:** [rss.xml/route.ts](src/app/rss.xml/route.ts)가 `sitemap()` 결과를 그대로 받아 항목을 만든다(전 6개 → 180개: 메인·주요 5개, 광역 허브 16, 시·군·구 154, 군포 동, 소식). 지역·허브·동 문구는 `cityMetadata`/`hubMetadata`/`dongMetadata`, 소식은 `news.json`, 고정 6개 페이지는 라이브 메타 문구를 옮겨 적음(가격표는 금액 없는 문구).
+- **왜:** 네이버 `site:` 검색에 27개만 색인됨. RSS는 네이버가 자주 다시 읽는 수집 경로라 지역 페이지 전체를 알리는 통로를 하나 더 만든다. 사이트맵을 단일 소스로 써서 페이지를 추가해도 RSS에서 빠지지 않게 했다.
+- **그 밖에:** `force-static`(배포 때 한 번 생성), `lastBuildDate`는 요청 시각이 아니라 가장 최근 `pubDate`(변경 없으면 같은 값), 항목별 `<category>`, 최근 수정순 정렬, `<image>`의 잘못된 크기 표기(144 vs 실제 1024) 제거.
+- **함께 바꾼 것:** 광역 허브 메타 생성 로직을 [locations/[region]/layout.tsx](src/app/locations/[region]/layout.tsx)에서 `lib/cityMetadata.ts`의 `hubMetadata`로 옮김. 부산·세종·경기 허브의 title·description·og·canonical 출력이 배포본과 글자 단위로 동일함을 확인.
+- **남은 것:** 고정 6개 페이지 문구는 RSS에 복사본이 있으므로 페이지 메타를 바꾸면 `STATIC_PAGES`도 고칠 것.
