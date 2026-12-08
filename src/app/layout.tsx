@@ -3,6 +3,7 @@ import './globals.css'
 import { BRAND_DEFINITION } from '@/lib/answerContent'
 import { OG_IMAGE, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from '@/lib/seo'
 import { GTM_ID } from '@/lib/analytics'
+import { GOOGLE_BUSINESS_URL, NAVER_PLACE_URL, YOUTUBE_CHANNEL_URL } from '@/lib/businessInfo'
 import ClickTracker from '@/components/analytics/ClickTracker'
 
 // ============================================
@@ -164,8 +165,11 @@ export default function RootLayout({
       { "@type": "City", "name": "수원시" },
       { "@type": "City", "name": "군포시" }
     ],
-    // 동일 엔티티의 외부 채널 (앱스토어) — GEO/로컬 엔티티 신뢰 강화
+    // 동일 엔티티의 외부 채널 (앱스토어·유튜브·네이버 플레이스·구글 비즈니스 프로필) — GEO/로컬 엔티티 신뢰 강화
     "sameAs": [
+      YOUTUBE_CHANNEL_URL,
+      NAVER_PLACE_URL,
+      GOOGLE_BUSINESS_URL,
       "https://play.google.com/store/apps/details?id=com.steve.kim.sadariapp",
       "https://apps.apple.com/kr/app/5-%EB%8F%8C%EB%A0%A4%EC%A3%BC%EB%8A%94-%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%B0%A8/id6747275589"
     ],

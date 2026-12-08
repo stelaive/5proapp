@@ -411,3 +411,35 @@
 ```
 
 **10개 전부 일치, 불일치 0건.** 나머지 18개 도시도 `...GANGNAM_DATA` 스프레드라 동일한 값을 상속한다.
+
+---
+
+## 2026-12-08 — 유튜브 채널·가격표 영상 배치
+
+**사장님 지시:** 유튜브 채널(`@5pro_payBack_Sky`)과 영상(`5dUt8JcFXF8`)을 "자연스럽게 배치".
+
+### D-45. 영상은 가격표 페이지 한 곳에만 넣음 (지역 페이지 154곳에는 넣지 않음)
+
+- **무엇을:** `/pricing`의 "톤수별 스카이차 비용·요금 정리" 바로 아래에 영상 섹션(`#price-video`)을 추가. 지역 상세·허브 페이지에는 넣지 않음.
+- **왜:** 영상 제목이 "스카이차 비용·요금… 톤수별 분류(1톤·3.5톤·5톤·굴절)"라 가격표의 톤수 섹션과 내용이 같다. 154개 지역 페이지에 같은 영상을 붙이면 지역 페이지끼리의 공통 부분이 더 늘어난다(새 도메인 + 대량 지역 페이지가 순위 회복을 늦추는 요인으로 보이는 상황). 한 곳에만 두는 쪽이 보수적.
+- **되돌리려면:** [src/app/pricing/page.tsx](src/app/pricing/page.tsx)의 `#price-video` 섹션과 `videoJsonLd`, [pricing.module.css](src/app/pricing/pricing.module.css)의 `.video*` 규칙 삭제.
+
+### D-46. 채널 링크는 공통 푸터 + Organization `sameAs`
+
+- **무엇을:** [Footer.tsx](src/components/common/Footer.tsx) 브랜드명 아래에 "유튜브 채널" 링크, 루트 [layout.tsx](src/app/layout.tsx) Organization JSON-LD `sameAs`에 채널 주소 추가. URL·영상 값은 [businessInfo.ts](src/lib/businessInfo.ts) 한 곳에 둠.
+- **왜:** 공식 채널은 사업자 정보와 같은 성격이라 모든 페이지 푸터가 자연스럽다. 자사 채널이므로 `nofollow`는 붙이지 않고 `noopener`만 씀.
+- **영상 정보 값:** 업로드일 `2021-01-04`, 길이 약 8분 58초(`PT8M58S`)는 유튜브 oEmbed·영상 페이지에서 2026-12-08에 확인한 값. 제목은 원 제목이 길어 줄여 씀.
+
+### D-47. 네이버 스마트플레이스 — 단축 링크 대신 플레이스 원주소를 씀
+
+- **무엇을:** 푸터에 "네이버 플레이스" 링크, Organization `sameAs`에 추가. 주소는 사장님이 준 `naver.me/FXnBDy1y`가 아니라 그 링크가 넘겨주는 `map.naver.com/p/entry/place/35103182`.
+- **왜:** 단축 링크는 중간 리다이렉트(307)를 거치고, 검색엔진이 `sameAs`로 같은 업체임을 연결할 때는 플레이스 고유 번호가 들어간 원주소가 확실하다. 클릭하면 같은 플레이스가 열림.
+- **확인 필요:** 플레이스 이름이 `군포스카이차`로 나와 사이트 상호(`5프로돌려주는스카이차`)와 다르다. 코드에서 이름은 바꾸지 않았음 — 플레이스 쪽 상호를 맞출지는 사장님 판단.
+- **되돌리려면:** [businessInfo.ts](src/lib/businessInfo.ts)의 `NAVER_PLACE_URL`과 푸터·layout의 사용처 삭제.
+
+### D-48. 구글 비즈니스 프로필 — 단축 링크 대신 고정 `cid` 주소
+
+- **무엇을:** 공통 푸터·가격표 푸터에 "구글 지도" 링크, Organization `sameAs`에 추가. 주소는 `maps.app.goo.gl/qn2biQUt5KE7rdpS9`가 넘겨주는 장소 ID(`0x925f8f7948154a6d`)를 10진수로 바꾼 `maps.google.com/?cid=10547306603388160621`.
+- **왜:** 단축 링크가 넘겨주는 주소에는 공유 세션 추적값(`skid`, `g_ep`)이 붙어 있어 사이트에 박아 두기 부적절하다. `cid` 주소는 같은 장소를 가리키는 고정 형식이라 링크가 바뀔 일이 적다.
+- **확인 필요:** 구글 프로필 이름도 `군포스카이차`(네이버와 같음, D-47) — 사이트 상호와 다름.
+- **되돌리려면:** [businessInfo.ts](src/lib/businessInfo.ts)의 `GOOGLE_BUSINESS_URL`과 사용처 삭제.

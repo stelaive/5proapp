@@ -4,6 +4,7 @@ import { defaultPriceData } from '@/lib/priceData'
 import { ANSWER_UPDATED_AT, BRAND_DEFINITION, COST_LIMIT, COST_QUESTIONS, EQUIPMENT_ANSWER, EQUIPMENT_DEFINITION, PRICE_ANSWER, QUOTE_CHECKS } from '@/lib/answerContent'
 import { PRICE_NOTICE } from '@/lib/seo'
 import { LOCATIONS_DATA } from '@/lib/regionData'
+import { YOUTUBE_CHANNEL_URL, YOUTUBE_PRICE_VIDEO } from '@/lib/businessInfo'
 import PricingCalculator from './components/PricingCalculator'
 import PricingRatesCarousel from './components/PricingRatesCarousel'
 import { cashbackFor, pricingDurations, pricingEquipment, tonnageCards, won } from './pricing-data'
@@ -29,6 +30,20 @@ const priceJsonLd = {
   },
 }
 
+// 가격표 영상 — 검색 결과에 영상 정보가 붙을 수 있도록 VideoObject로 알린다 (값은 businessInfo 한 곳)
+const videoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: YOUTUBE_PRICE_VIDEO.title,
+  description: '스카이차 비용·요금·임대 안내와 톤수별(1톤·3.5톤·5톤·굴절) 스카이차 분류, 작업별 장비 선택을 설명하는 영상입니다.',
+  thumbnailUrl: `https://i.ytimg.com/vi/${YOUTUBE_PRICE_VIDEO.id}/hqdefault.jpg`,
+  uploadDate: YOUTUBE_PRICE_VIDEO.uploadDate,
+  duration: YOUTUBE_PRICE_VIDEO.duration,
+  embedUrl: `https://www.youtube.com/embed/${YOUTUBE_PRICE_VIDEO.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${YOUTUBE_PRICE_VIDEO.id}`,
+  publisher: { '@id': 'https://www.5prosky.com/#organization' },
+}
+
 const checklistIcons = [MoveVertical, MoveHorizontal, Clock3, ScanLine]
 const checklistHints = ['작업 위치의 사진을 준비해 주세요', '차량과 건물 사이 거리를 확인하세요', '시작 시각과 예상 시간을 알려주세요', '진입로와 설치 위치를 확인하세요']
 
@@ -36,6 +51,7 @@ export default function PricingPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(priceJsonLd).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoJsonLd).replace(/</g, '\\u003c') }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: COST_QUESTIONS.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c') }} />
 
       <div className={styles.announcement}>
@@ -116,6 +132,24 @@ export default function PricingPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 톤수별 비용 바로 아래: 같은 내용을 영상으로 설명하는 공식 채널 영상. 클릭 전까지 무거운 플레이어를 늦게 불러온다 */}
+      <section id="price-video" className={styles.videoSection} aria-labelledby="video-heading">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>VIDEO GUIDE</p><h2 id="video-heading">영상으로 보는 톤수별 스카이차 비용</h2><p>1톤·3.5톤·5톤·굴절 스카이차가 어떤 작업에 쓰이는지, 요금은 어떻게 정해지는지 영상으로 설명합니다.</p></div></div>
+          <div className={styles.videoFrame}>
+            <iframe
+              src={`https://www.youtube.com/embed/${YOUTUBE_PRICE_VIDEO.id}`}
+              title={YOUTUBE_PRICE_VIDEO.title}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <a className={styles.videoChannelLink} href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener" data-cta-location="price_youtube_channel">유튜브 채널에서 더 보기<ArrowUpRight size={14} /></a>
         </div>
       </section>
 
